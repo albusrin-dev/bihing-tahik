@@ -1,0 +1,155 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-ocean: var(--ocean);
+  --color-ocean-foreground: var(--ocean-foreground);
+  --color-sand: var(--sand);
+  --color-sand-foreground: var(--sand-foreground);
+  --color-wood: var(--wood);
+  --color-wood-foreground: var(--wood-foreground);
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Jost", ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-soft: 0 24px 60px -28px color-mix(in oklab, var(--ocean) 38%, transparent);
+  --shadow-lift: 0 50px 100px -45px color-mix(in oklab, var(--ocean) 55%, transparent);
+
+  --animate-fade-up: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-slow-zoom: slow-zoom 18s ease-out both;
+}
+
+/*
+ * Bihing Tahik luxury resort palette.
+ * Deep ocean blue #0B1D26, sand beige #E8D8C3, warm wood brown #6B4F3A.
+ */
+:root {
+  --radius: 0.25rem;
+
+  --ocean: oklch(0.24 0.028 230);
+  --ocean-foreground: oklch(0.96 0.012 80);
+  --sand: oklch(0.88 0.028 75);
+  --sand-foreground: oklch(0.28 0.03 235);
+  --wood: oklch(0.43 0.045 60);
+  --wood-foreground: oklch(0.96 0.012 80);
+
+  --background: oklch(0.985 0.006 80);
+  --foreground: oklch(0.24 0.028 230);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.24 0.028 230);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.24 0.028 230);
+
+  --primary: oklch(0.24 0.028 230);
+  --primary-foreground: oklch(0.96 0.012 80);
+  --secondary: oklch(0.88 0.028 75);
+  --secondary-foreground: oklch(0.28 0.03 235);
+  --muted: oklch(0.945 0.012 78);
+  --muted-foreground: oklch(0.5 0.02 230);
+  --accent: oklch(0.43 0.045 60);
+  --accent-foreground: oklch(0.96 0.012 80);
+  --destructive: oklch(0.55 0.2 27);
+  --destructive-foreground: oklch(0.98 0 0);
+
+  --border: oklch(0.88 0.018 78);
+  --input: oklch(0.88 0.018 78);
+  --ring: oklch(0.43 0.045 60);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, .font-serif {
+    font-family: var(--font-serif);
+    font-weight: 400;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--wood) 30%, transparent);
+  }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slow-zoom {
+  from { transform: scale(1.12); }
+  to { transform: scale(1); }
+}
+
+@utility eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.32em;
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+@utility reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+  &.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility booking-input {
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-background);
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  color: var(--color-foreground);
+  outline: none;
+  transition: border-color 0.2s;
+  &:focus {
+    border-color: var(--color-wood);
+  }
+}
